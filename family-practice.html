@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>OB Memorial | Family draft</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KSxa5n2F4gjRveOvOPoa3naaPY+UeJI/MB+WGEE7h1w='; style-src 'sha256-AunTLlse7tDp7MY7HQSAxPYFgI946uC/ss1sutEq9sM='; connect-src 'none'; form-action 'none'; base-uri 'none'"><style>*{box-sizing:border-box}
+:root{--navy:#102941;--gold:#ffca73;--line:#d3dce2}
+body{margin:0;background:#f2f4f6;color:var(--navy);font:16px/1.5 system-ui,sans-serif}
+header{background:#0e2439;color:white}
+.bar,main{width:min(920px,92%);margin:auto}
+.bar,.brand,nav,.hero{display:flex;align-items:center}
+.bar,.hero{justify-content:space-between}
+.brand{gap:12px;font-size:19px;font-weight:800;line-height:1.2}
+.brand b{border:2px solid var(--gold);border-radius:50%;color:var(--gold);padding:8px 5px;font:bold italic 21px Georgia}
+.brand small,.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;display:block;color:var(--gold);margin-top:3px}
+nav{gap:22px}
+nav a{color:#d9e4ec;text-decoration:none;padding:25px 3px 21px;border-bottom:4px solid transparent;font-weight:650}
+nav a:hover,nav a[aria-current]{color:var(--gold);border-color:currentColor}
+main{padding:32px 0 80px}
+.hero{position:relative;background:linear-gradient(110deg,#142f49,#204768);border-radius:18px;padding:32px 38px;color:white;overflow:hidden}
+.hero div{max-width:480px;z-index:1}
+.hero svg{width:29%;flex:none}
+h1,h2,p{margin:0}
+h1{font:700 clamp(30px,5vw,46px)/1.12 Georgia,serif;margin:10px 0}
+.hero p{color:#e2ecf5}
+.card,#lists section{margin-top:20px;padding:clamp(18px,4vw,34px);border:1px solid #dde3e8;background:white;border-radius:16px;box-shadow:0 4px 14px #11283c06;scroll-margin-top:90px}
+.card p,.card label,select,.card button,dt{margin-top:12px}
+.card p:first-child,.filters label{margin-top:0}
+.card p:empty{display:none}
+label,legend,dt{font-weight:700}label{display:block}
+select,input,button{font:inherit;color:inherit;min-height:46px;padding:10px 12px;border:1px solid #acbccb;border-radius:8px;background:white;max-width:100%}
+select,input:not([type=checkbox]){display:block;width:100%;margin-top:6px;text-overflow:ellipsis}
+button{cursor:pointer;background:var(--navy);color:white;border-color:transparent;font-weight:700;padding-inline:22px}
+button:hover:enabled{filter:brightness(1.18)}
+button:disabled,select:disabled{opacity:.6;cursor:default}
+#practice,#practiceDraft{background:var(--gold);color:#12273b;margin:16px 0 8px}
+#back,#finish{background:white;color:var(--navy);border-color:var(--line);margin-right:10px}
+#status,#message,#intro,.notice,#progress{color:#465d72;overflow-wrap:anywhere}
+#progress{font-weight:700;margin:12px 0}
+.filters,#groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+fieldset{min-width:0;border:0;margin:0;padding:0}
+#bonus{background:#fff6e5;padding:16px;border-radius:10px;margin:20px 0 8px}#bonus label{margin:0}
+#confirmation,dd{overflow-wrap:anywhere}dd{margin:0}
+#board{margin-top:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 7px;border-bottom:1px solid var(--line)}
+th:nth-child(2){text-align:left;overflow-wrap:anywhere}
+thead{background:var(--navy);color:white}tbody tr.leader{background:#fff5df}td:last-child{font-weight:bold}
+#jump{position:sticky;top:0;background:#f2f4f6;padding:10px 0;z-index:2}
+#jump label{display:flex;align-items:center;gap:14px;white-space:nowrap}
+#position{width:min(280px,72%);margin:0}
+ol{padding-left:2em}li{margin:9px 0}li::marker{font-weight:700}
+#lists select{display:inline-block;width:calc(100% - 54px);margin:0}
+li button{width:46px;margin-left:8px;padding:0;vertical-align:middle}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}
+:focus-visible{outline:3px solid #bf7812;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ .bar{flex-direction:column;padding-top:15px}
+ nav{justify-content:space-evenly;width:100%;gap:6px;font-size:14px}nav a{padding:15px 0 10px}
+ main{padding-top:16px}.hero{padding:20px}.hero svg{position:absolute;right:-5px;top:0;width:84px}
+ .hero p{font-size:15px}.eyebrow{letter-spacing:1px;font-size:10px}
+ .card,#lists section{margin-top:14px}
+ #groups,.filters{grid-template-columns:1fr}
+ button{width:100%}
+ #board{margin-inline:-12px}th,td{padding:10px 3px;font-size:13px}
+}
+@media print{
+ body{background:white;color:black;font-size:10pt}
+ body:has(#receipt:not([hidden])) main>:not(#receipt),header,button{display:none!important}
+ main,#receipt{width:100%;padding:0;border:0;box-shadow:none;margin:0}
+ #accepted dl{display:grid;grid-template-columns:32% 68%;gap:4px}
+ dt,dd{margin:0}
+}
+body[data-page=draft] #actions,body[data-page=draft] #lists section{scroll-margin-top:88px}
+#draftReview{overflow-wrap:anywhere;margin-bottom:18px}
+#draftReview details{border-bottom:1px solid var(--line)}
+#draftReview summary{padding:12px 0;font-weight:650;cursor:pointer}
+#draftFeedback:empty{display:none}
+#draftFeedback{padding:12px;background:#fff6e5;border-radius:8px}
+body[data-page=draft] #confirmation{display:block;background:#eef3f7;padding:14px;border-radius:10px;font-variant-numeric:tabular-nums}
+.stages{display:grid;grid-template-columns:1fr 1fr;background:#edf2f6;padding:4px;border-radius:12px;margin-bottom:18px}
+.stages button{padding:9px 3px;margin:0;font-size:15px}
+.stages button[aria-pressed=false]{background:transparent;color:var(--navy)}
+#board.playoffs{margin-inline:0;overflow-wrap:anywhere}
+.playoffs h2{font-size:20px;margin:20px 0 10px}
+.playoffs details{border-bottom:1px solid var(--line)}
+.playoffs summary{font-weight:700;padding:14px 4px;cursor:pointer}
+.playoffs summary:hover{background:#edf2f6}
+.playoffs .winner{padding:18px 22px;border-radius:12px;background:var(--navy);color:white;border-left:5px solid var(--gold)}
+.winner strong{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+.winner h2{margin:4px 0;font-size:26px}
+#refreshPlayoffs{margin-top:20px}
+body[data-page=draft] #jump{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;border-bottom:1px solid var(--line)}
+#jump #position{width:100%;padding-inline:8px}
+#jump button,#finder button{margin:0;width:auto;padding-inline:12px}
+#findPlayer{background:var(--gold);color:var(--navy)}
+#undoMove,#finder .close,#finder .secondary{background:white;color:var(--navy);border-color:var(--line)}
+#moveNotice{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#lists li.moved select{border:2px solid #a36405;background:#fff6e3}
+#lists h2+p{font-size:15px;margin:6px 0;color:#405873}
+#finder{color:var(--navy);padding:20px;border:0;border-radius:18px;width:min(500px,95vw);max-height:90dvh;overflow:auto}
+#finder::backdrop{background:#0a2038a8}
+#finder>div:first-child,#finder .matches>button{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#finder [role=status]{margin:12px 0;font-size:15px}
+#finder .matches{max-height:45dvh;overflow:auto;overscroll-behavior:contain}
+#finder .matches>button{width:100%;text-align:left;padding:12px 4px;color:var(--navy);border-radius:0;background:white;border-top:1px solid var(--line)}
+#finder .matches>button:hover{background:#f3f6fa}
+#finder strong{white-space:nowrap;font-size:14px;background:#edf3f8;border-radius:6px;padding:4px}
+#finder form{display:flex;flex-wrap:wrap;gap:10px}
+#finder form label{width:100%}
+@media(max-width:380px){#jump button{font-size:14px;padding-inline:8px}#finder{padding:14px}}
+ details{padding:12px;border-bottom:1px solid #ddd}summary{cursor:pointer;font-weight:bold}#familyName{font-size:1.65rem}</style><body data-page="draft"><main><h1 id="familyName">Family draft · Practice</h1><section class="card" id="draftIntro"><p id="intro">Four participants · Nine rounds · Separate from the official contest.</p><button type="button" id="practiceDraft" hidden>Try a practice draft</button><p>Choose the order for your nine roster slots. Then use <strong>Find player</strong> to move anyone to a specific rank, or pick directly from the menus. Leaving the page clears unsent changes.</p><p id="status" role="status"></p></section><div id="jump" hidden><select id="position" aria-label="Jump to a draft section"></select>
+<button type="button" id="findPlayer">Find player</button>
+<button type="button" id="undoMove" disabled>Undo</button>
+</div>
+<dialog id="finder" aria-labelledby="findTitle">
+<div><h2 id="findTitle">Find player</h2><button type="button" class="close">Close</button></div>
+<input type="search" aria-label="Search player, team or position" placeholder="Name, team or position" autocomplete="off">
+<p role="status"></p><div class="matches"></div>
+</dialog>
+<div id="moveNotice" role="status"></div><div id="lists"></div><div id="actions" class="card" hidden>
+<div id="draftReview"></div>
+<p id="draftFeedback" role="status"></p>
+<button id="checkDraft" hidden type="button">Check submission status</button>
+<label><input type="checkbox" id="confirm" disabled> I reviewed all my rankings.</label><button id="submit" disabled>Run practice draft</button></div>
+<section class="card" id="receipt" tabindex="-1" hidden>
+<h2>Practice complete</h2><strong id="confirmation"></strong><p>Nothing was submitted.</p><button id="printDraft">Print sample</button></section><div id="familyBoard"></div></main><script>(()=>{var K=n=>n.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,""),q=(n,e)=>Object.assign(document.createElement(n),{textContent:e});function Q(n,e,o,t){let i=document.querySelector("#finder"),c=i.querySelector("input[type=search]"),a=i.querySelector(".matches"),p=i.querySelector("[role=status]"),d=n.map(u=>({...u,terms:[u.name,u.position,u.team].map(K)}));function m(){let u=c.value.trim().split(/\s+/).map(K).filter(Boolean),g=d.filter(l=>u.every(f=>l.terms.some(C=>C.includes(f))));p.textContent=g.length?g.length+" found · Choose a player to change their rank.":"No matches. Try a last name or team abbreviation.",a.replaceChildren();for(let l of g){let f=e[l.position],C=f.indexOf(l.id),b=q("button","");b.type="button",b.append(q("span",o.get(l.id)),q("strong",l.position+" #"+(C+1))),b.onclick=()=>{let S=q("label","New "+l.position+" rank (1–"+f.length+")"),w=document.createElement("input");Object.assign(w,{type:"number",min:1,max:f.length,step:1,required:!0,inputMode:"numeric",value:C===0?2:1}),S.append(w);let T=q("button","Move player"),D=q("button","Back to matches");D.className="secondary",D.type="button",D.onclick=m;let O=document.createElement("form");O.append(S,T,D),O.onsubmit=I=>{I.preventDefault();let B=w.valueAsNumber-1;if(B===C){p.textContent="Already ranked here. Choose a different rank.";return}i.close(),t(l.position,f,C,B,!0)},p.textContent=o.get(l.id)+" · Currently "+l.position+" #"+(C+1),a.replaceChildren(O),w.focus(),w.select()},a.append(b)}a.scrollTop=0}c.oninput=m,document.querySelector("#findPlayer").onclick=()=>{c.value="",m(),i.showModal(),c.focus()},i.querySelector(".close").onclick=()=>i.close()}var v={QB:1,RB:2,WR:3,TE:1,K:1,DST:1};function R(n,e,o){if(!Array.isArray(n)||new Set(n.map(t=>t.id)).size!==n.length||n.some(t=>!Object.hasOwn(v,t.position)||typeof t.id!="string"))throw Error("Invalid candidate pool");if(!Array.isArray(o)||o.length!==9||Object.keys(v).some(t=>o.filter(i=>i===t).length!==v[t]))throw Error("Rank all nine roster slots");if(!e||Object.keys(e).length!==6)throw Error("Six position lists required");for(let t of Object.keys(v)){let i=n.filter(a=>a.position===t).map(a=>a.id),c=e[t];if(i.length<v[t]||!Array.isArray(c)||c.length!==i.length||new Set(c).size!==c.length||c.some(a=>!i.includes(a)))throw Error("Rank every "+t+" candidate")}return{preferences:e,priorities:o}}function X(n,e){if(!Array.isArray(e)||n.length!==e.length)return!1;let o=new Map(e.map(t=>[t.id,t]));return o.size===n.length&&n.every(t=>{let i=o.get(t.id);return i&&["name","position","team"].every(c=>t[c]===i[c])})}var E=(n,e="")=>{let o=document.createElement(n);return o.textContent=e,o};function Z(n,e,o,t,i){R(e,o,t),n.replaceChildren(E("h2","Review your draft"),E("p","Pick positions in this order"),E("strong",t.join(" → ")),E("p","Expand each position to check the full list. You can still change your rankings above."));for(let[c,a]of Object.entries(o)){let p=E("details"),d=E("ol");p.append(E("summary",c+" · "+a.length+" ranked · First pick "+i.get(a[0])),d);for(let m of a)d.append(E("li",i.get(m)));n.append(p)}}function F(n,e=!1){for(let t of["jump","actions","lists","draftIntro"])document.getElementById(t).hidden=!0;document.getElementById("lists").replaceChildren(),document.getElementById("draftReview").replaceChildren();let o=document.getElementById("receipt");o.hidden=!1,o.querySelector("h2").textContent=e?"Rankings already received":"Practice complete",e&&o.querySelector("h2").after(E("p","Only the first submission counts. If you used another tab or device, later choices did not replace those rankings.")),document.getElementById("confirmation").textContent=n,document.getElementById("printDraft").onclick=()=>window.print(),o.focus(),o.scrollIntoView({block:"start"})}var re=[[["Joe Burrow","CIN"],["Dak Prescott","DAL"],["Jared Goff","DET"],["Jordan Love","GB"],["Jayden Daniels","WAS"],["Matthew Stafford","LAR"]],[["Bo Nix","DEN"],["C.J. Stroud","HOU"],["Bryce Young","CAR"],["Cam Ward","TEN"],["Anthony Richardson","IND"],["Trevor Lawrence","JAX"]],[["Jahmyr Gibbs","DET"],["Bijan Robinson","ATL"],["Jonathan Taylor","IND"],["Chuba Hubbard","CAR"],["Bucky Irving","TB"],["Josh Jacobs","GB"]],[["Derrick Henry","BAL"],["Chase Brown","CIN"],["Ashton Jeanty","LV"],["Blake Corum","LAR"],["Woody Marks","HOU"],["Tony Pollard","TEN"]],[["Kyren Williams","LAR"],["Javonte Williams","DAL"],["Aaron Jones Sr.","MIN"],["Alvin Kamara","NO"],["Breece Hall","NYJ"],["Jonah Coleman","DEN"]],[["Rachaad White","WAS"],["Audric Estime","NO"],["Dylan Sampson","CLE"],["Jaylen Warren","PIT"],["Jaylen Wright","MIA"],["Tyrone Tracy Jr.","NYG"]],[["Ja'Marr Chase","CIN"],["Amon-Ra St. Brown","DET"],["Justin Jefferson","MIN"],["CeeDee Lamb","DAL"],["Drake London","ATL"],["Nico Collins","HOU"]],[["Carnell Tate","TEN"],["Tetairoa McMillan","CAR"],["Zay Flowers","BAL"],["Chris Olave","NO"],["Christian Watson","GB"],["Puka Nacua","LAR"]],[["Jameson Williams","DET"],["Courtland Sutton","DEN"],["Tee Higgins","CIN"],["Emeka Egbuka","TB"],["Garrett Wilson","NYJ"],["Matthew Golden","GB"]],[["Jerry Jeudy","CLE"],["Jaylen Waddle","DEN"],["Troy Franklin","DEN"],["Jalen Coker","CAR"],["Brian Thomas Jr.","JAX"],["Jordan Addison","MIN"]],[["Trey McBride","ARI"],["Brock Bowers","LV"],["T.J. Hockenson","MIN"],["Isaiah Likely","NYG"],["Harold Fannin Jr.","CLE"],["Tyler Warren","IND"]],[["Brandon Aubrey","DAL"],["Jake Bates","DET"],["Ka'imi Fairbairn","HOU"],["Will Reichard","MIN"],["Trey Smack","GB"],["Jason Sanders","NYJ"],["Chase McLaughlin","TB"],["Wil Lutz","DEN"]],[["Arizona","ARI"],["Atlanta","ATL"],["Carolina","CAR"],["Dallas","DAL"],["Detroit","DET"],["Green Bay","GB"],["LA Rams","LAR"],["Minnesota","MIN"],["New Orleans","NO"],["NY Giants","NYG"],["Tampa Bay","TB"],["Washington","WAS"]],[["Baltimore","BAL"],["Cincinnati","CIN"],["Cleveland","CLE"],["Denver","DEN"],["Houston","HOU"],["Indianapolis","IND"],["Jacksonville","JAX"],["Las Vegas","LV"],["Miami","MIA"],["NY Jets","NYJ"],["Pittsburgh","PIT"],["Tennessee","TEN"]]],$="QB QB RB RB RB RB WR WR WR WR TE K DST DST".split(" ");function ae(){return{practice:!0,name:"Week 15 · Practice",groups:re.map((n,e)=>({group_number:e+1,id:"group-"+e,label:e===12?"NFC defense":e===13?"AFC defense":$[e],required_picks:1,options:n.map(([o,t],i)=>({id:"sample-"+e+"-"+i,name:o,team_abbreviation:t,position:$[e]}))})),bonus_questions:[{id:"bonus",prompt:"Detroit at Minnesota · Predict the combined score. Within 7 points earns 5 bonus points."}]}}function G(){return ae().groups.flatMap(n=>n.options.map(e=>({id:e.id,team:e.team_abbreviation,name:e.name,position:e.position})))}function L(n,e=""){let o=document.createElement(n);return o.textContent=e,o}function ee(n,e){if(!e)return;let o=L("section");o.className="card",o.append(L("h2","Family standings"),L("p","Totals include approved playoff games. Expand a name to see all nine picks."));let t,i;e.forEach(({label:c,points:a,roster:p},d)=>{a!==t&&(i=d+1),t=a;let m=L("details");m.append(L("summary",i+". "+c+" · "+a+" points"));for(let u of p)m.append(L("p",u.round+". "+u.position+" · "+u.name+" ("+u.team+") · "+u.points+" pts"));o.append(m)}),n.append(o)}var W="offline";function te(){return{}}var H=G();async function z(){return{status:"open",candidates:H,deadline:new Date(Date.now()+864e5).toISOString()}}async function ne(n,e,{preferences:o,priorities:t}){R(H,o,t);let i=new Map(H.map(p=>[p.id,p])),c=Array.from({length:4},(p,d)=>({label:d?"Sample "+d:"You",roster:[],points:0}));t.forEach((p,d)=>{c.forEach((m,u)=>{let g=o[p],l=u?u*2:0,f=g.slice(l).concat(g.slice(0,l)).find(S=>i.has(S)),C=i.get(f);i.delete(f);let b=(u+d*3)%11;m.roster.push({...C,points:b,round:d+1}),m.points+=b})});let a=document.querySelector("#familyBoard");return ee(a,c.sort((p,d)=>d.points-p.points)),a.querySelector("h2").textContent="Practice results · 36 picks",a.querySelector("p").textContent="You drafted first in each round. Three sample teams used your position order with different rankings. All points are simulated.",a.querySelector("details").open=!0,"Practice only"}var oe=document.querySelector("#status");window.addEventListener("hashchange",()=>{location.hash&&location.reload()});var Ee=document.querySelector("#practiceDraft");async function ie(n=!1){let e;if(!n)try{e=te(location.hash)}finally{history.replaceState(null,"",location.pathname+location.search)}if(!W)throw Error("Private draft is not yet activated.");let o=n?{candidates:G()}:await z(W,e);if(o.status==="submitted"){F(o.receipt,!0);return}let t=o.candidates,i=document.querySelector("#draftReview"),c=document.querySelector("#draftFeedback"),a=document.querySelector("#checkDraft"),p=r=>"Deadline: "+new Date(r).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}),d=!1;n&&(document.querySelector("#intro").textContent="Practice draft · Week 15 sample players",document.querySelector("#submit").textContent="Review practice rankings"),oe.textContent=n?"Nothing will be sent. Closing this tab clears your changes.":"No emails or entries. Reload to start over.";let m=Object.fromEntries(Object.keys(v).map(r=>[r,t.filter(s=>s.position===r).map(s=>s.id)])),u=Object.entries(v).flatMap(([r,s])=>Array(s).fill(r)),g=document.querySelector("#lists"),l=document.querySelector("#confirm"),f=document.querySelector("#submit"),C=document.querySelector("#status"),b=new Map(t.map(r=>[r.id,r.name+" · "+r.team])),S=document.querySelector("#jump"),w=document.querySelector("#position");w.add(new Option("Jump to…",""));for(let r of["Roster priorities",...Object.keys(m),"Final review"])w.add(new Option(r));w.onchange=()=>{if(w.selectedIndex<1)return;let r=g.children[w.selectedIndex-1]||document.querySelector("#actions");r.scrollIntoView(),r.id==="actions"?document.querySelector("#confirm").focus({preventScroll:!0}):r.querySelector("select,input")?.focus({preventScroll:!0}),w.selectedIndex=0};let T=[],D=document.querySelector("#undoMove"),O=document.querySelector("#moveNotice");function I(r,s,y,h,A=!1,N=!1){if(d||y===h||!Number.isInteger(h)||h<0||h>=s.length)return;N||T.push({key:r,list:s,from:y,to:h});let[x]=s.splice(y,1);s.splice(h,0,x),l.checked=!1,f.disabled=!0,B();let k=g.querySelector('[aria-label="'+r+" rank "+(h+1)+'"]');k.focus({preventScroll:!0}),A&&k.scrollIntoView({block:"center"}),O.textContent=(N?"Undo · ":"")+(b.get(x)??x)+" moved to rank "+(h+1),k.closest("li").classList.add("moved")}D.onclick=()=>{if(!T.length||d)return;let{key:r,list:s,from:y,to:h}=T.pop();I(r,s,h,y,!0,!0)},Q(t,m,b,I);function B(){D.disabled=!T.length,document.querySelector("#actions").hidden=!1,c.textContent="",a.hidden=!0,Z(i,t,m,u,b),S.hidden=!1,g.replaceChildren();for(let[r,s]of[["Roster slot priorities",u],...Object.entries(m)]){let y=document.createElement("section"),h=document.createElement("h2"),A=document.createElement("ol");h.textContent=r;let N=document.createElement("p");N.textContent=s===u?"Each round fills one slot with your highest available choice at that position.":"Rank all "+s.length+" · "+v[r]+" roster "+(v[r]===1?"spot":"spots"),y.append(h,N,A),s.forEach((x,k)=>{let j=document.createElement("li"),M=document.createElement("select"),U=r+" rank "+(k+1);M.setAttribute("aria-label",U);let _=new Set;for(let P=k;P<s.length;P++){let Y=s[P];_.has(Y)||(_.add(Y),M.add(new Option(b.get(Y)??Y,String(P))))}M.onchange=()=>I(r,s,Number(M.value),k);let J=document.createElement("button");J.textContent="↑",J.type="button",J.disabled=k===0,J.setAttribute("aria-label","Move "+(b.get(x)??x)+" up from "+U),J.onclick=()=>I(r,s,k,k-1),j.append(M,J),A.append(j)}),g.append(y)}}R(t,m,u),l.disabled=!1,l.onchange=()=>f.disabled=!l.checked,f.onclick=async()=>{if(d||f.disabled||!l.checked)return;let r;try{r=R(t,m,u)}catch(s){C.textContent=s.message;return}if(n){let s=document.createElement("h2");s.textContent="Practice complete · Nothing submitted";let y=document.createElement("section");y.append(s);let h=document.createElement("p");h.textContent="Draft order · "+u.join(" → "),y.append(h);for(let[N,x]of Object.entries(m)){let k=document.createElement("p");k.textContent=N+" · "+x.slice(0,v[N]).map(j=>b.get(j)).join(", "),y.append(k)}let A=document.createElement("button");A.textContent="Edit practice rankings",A.onclick=()=>{l.disabled=!1,l.checked=!1,f.disabled=!0,B()},S.hidden=!0,document.querySelector("#actions").hidden=!0,y.append(A),g.replaceChildren(y),f.disabled=l.disabled=!0,y.scrollIntoView();return}if(window.confirm("Run this four-person practice draft?")){d=!0,f.disabled=l.disabled=!0,S.hidden=!0,g.querySelectorAll("button,select").forEach(s=>s.disabled=!0),c.textContent="Submitting rankings…";try{let s=await ne(W,e,r);F(s)}catch{await V()}finally{d=!1}}},a.onclick=async()=>{if(!(d||a.hidden||n)){d=!0;try{await V()}finally{d=!1}}};async function V(){a.hidden=!0,a.disabled=!0,c.textContent="Checking your private invitation…";try{let r=await z(W,e);if(r.status==="submitted"){F(r.receipt,!0);return}if(!X(t,r.candidates)){c.textContent="The player list has changed. Reopen your original invitation to review the new list before submitting.";return}if(Date.parse(r.deadline)<=Date.now()){c.textContent="The deadline has passed. Contact the organizer if you need help confirming your submission.";return}C.textContent=p(r.deadline),l.disabled=!1,l.checked=!1,f.disabled=!0,B(),c.textContent="No submission was found. Your rankings are still here. Review and confirm them again before submitting.",l.focus()}catch{c.textContent="We couldn’t verify whether your rankings were saved. Check again before submitting. Your rankings have not been resent.",a.hidden=!1}finally{a.disabled=!1,a.hidden||a.focus()}}B()}ie().catch(n=>{oe.textContent=n.message});})();</script></body></html>
